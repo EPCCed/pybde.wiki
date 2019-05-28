@@ -198,6 +198,7 @@ input_states = [ [True] ]
 
 The inputs to the simulation are shown in the following plot:
 
+[[images/two_variables_output.png]]
 
 
 When using forcing inputs the state of forcing inputs are the various
@@ -215,9 +216,47 @@ To run the simulation is very similar to before except the forcing inputs
 must be passed when constructing the ```BDESolver``` object:
 
 ```
+my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,  
+                          input_times, input_states, 
+                          forcing_times, forcing_states)
+```
 
+The whole code is:
 
 ```
+from pybde import BDESolver
+
+def my_forced_input_model(z, forced_inputs):
+    tau = 0
+    x1 = 0
+    return [ forced_inputs[tau][x1] ]
+
+def main():
+    input_times = [0]
+    input_states = [[True]]
+    delay_parameters = [ 0.3 ]
+    start_time = 0.5
+    end_time = 3
+
+    forcing_times = [0, 0.5, 1, 1.5, 2, 2.5, 3]
+    forcing_states = [[False], [True], [False], [True], [False], [True], [False]]
+
+    my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,
+                              input_times, input_states,
+                              forcing_times, forcing_states)
+    my_bde_solver.solve(start_time, end_time)
+
+    # When plotting specify the variable names and the forces input names
+    my_bde_solver.show_plot(['x2'],['x1'])
+
+if __name__ == "__main__":
+    main2()
+```
+
+
+Running this simulation produces the following plots:
+
+[[images/forcing_inputs_output.png]]
 
 
 ## Obtaining the result data
