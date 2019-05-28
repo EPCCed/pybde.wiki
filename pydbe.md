@@ -199,7 +199,7 @@ input_states = [ [True] ]
 
 The inputs to the simulation are shown in the following plot:
 
-[[images/two_variables_output.png]]
+TODO: THE PLOT
 
 
 When using forcing inputs the state of forcing inputs are the various
