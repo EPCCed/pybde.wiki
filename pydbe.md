@@ -162,38 +162,63 @@ the labels for the variables.
 
 [[images/two_variables_output.png]]
 
-## When does a simulation start?
+## Forcing inputs
 
-When specifying input switch points and start times it is important to 
-understand the subtle differences between when the start time corresponds
-to a input switch point or not.
+Forcing inputs are input variables that must be specified for the whole duration of
+the simulation.  These variables' state are not determined by model equations but
+can be used within model equations to determine the state of other variables.
 
-If the simulation start time is later than the last input switch point
-then the simulation with calculate the variable states at the start time
-and hence the states could change at this time.
+As an example of forced inputs consider the following model equations:
 
-If the simulation start time is equal to the last input switch point
-then the simulation will not calculate the variable state at the start time
-but will do so at the next possible switch point after the start time.
+x1(t) = 1 if t mod 1 >= 0.5, 0 otherwise   
 
-To illustrate the difference consider running the two variables, two delay
-model used above with a start time of t=1.5 rather than t=2 as used above.
-In this case the input switch points contains the start time so the next
-possibility for change is actually at t=2 and hence the simulation output
-will be identical to the one shown above. Note that in this situation the
-output does not match the equations from t=1.5 until t=2.  As an example,
-the output for x1 at t=1.6 is False while the output for x2 at t=0.6 is 
-True.  This does not conform to the equation for x1.
+x2(t) = x1(t-τ)                        
 
-If however, the simulation is started at t=1.6 the the output is very
-different.  The simulation will evaluate the state of the variables at
-the start time and change their state to conform to the equations and
-hence produce the simulation show here:
+where x1 and x2 are model state variables, t is the time and τ is the delay.
+In this case τ is 0.3.
 
-[[images/two_variables_start_at_1.6.png]]
+Here we can model x1 as a forcing input as we can define the value of x1 for
+the whole duration of the simulation. To specify x1 we must define the
+starting state and switch points for the whole simulation.  
+
+For a three second simulation this can be defined as:
+
+```
+forcing_times = [ 0, 0.5, 1, 1.5, 2, 2.5, 3 ]
+forcing_states = [[False], [True], [False], [True], [False], [True], [False]
+```
+
+Given that x1 is a forcing variable the only normal variable will be
+x2.  The following code initialised it to `True`:
+
+```
+input_times = [0]
+input_states = [ [True] ]
+```
+
+The inputs to the simulation are shown in the following plot:
 
 
-## Forced inputs
+
+When using forcing inputs the state of forcing inputs are the various
+time delays is passed to the model function as a second 
+argument.  The model function is therefore:
+
+```
+def my_forced_input_model(z, forced_inputs):
+    tau = 0
+    x1 = 0
+    return [ forced_inputs[tau][x1] ]
+```
+
+To run the simulation is very similar to before except the forcing inputs
+must be passed when constructing the ```BDESolver``` object:
+
+```
+
+
+```
+
 
 ## Obtaining the result data
 
