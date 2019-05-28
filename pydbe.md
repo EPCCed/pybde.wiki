@@ -76,9 +76,9 @@ def main():
     start_time = 1
     end_time = 5
 
-   my_bde_solver = BDESolver(my_model, input_times, input_states, delay_parameters)
-   my_bde_solver.solve(start_time, end_time)
-   my_bde_solver.show_plot()
+    my_bde_solver = BDESolver(my_model, input_times, input_states, delay_parameters)
+    my_bde_solver.solve(start_time, end_time)
+    my_bde_solver.show_plot()
 
 if __name__ == "__main__":
     main()
