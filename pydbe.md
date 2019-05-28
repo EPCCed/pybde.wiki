@@ -87,7 +87,7 @@ if __name__ == "__main__":
 
 This will display the following plot:
 
-TODO - add plot
+[[images/one_variable_one_delay_output.png]]
 
 ## Multiple variables and delays
 
