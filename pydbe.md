@@ -250,7 +250,7 @@ def main():
     my_bde_solver.show_plot(['x2'],['x1'])
 
 if __name__ == "__main__":
-    main2()
+    main()
 ```
 
 
