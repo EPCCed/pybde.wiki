@@ -182,8 +182,10 @@ In this case the input switch points contains the start time so the next
 possibility for change is actually at t=2 and hence the simulation output
 will be identical to the one shown above. Note that in this situation the
 output does not match the equations from t=1.5 until t=2.  As an example,
-the output for x1 at t=1.6 is True while the output for x2 at t=0.6 is 
-False.  This does not conform to the equation for x1.
+the output for x1 at t=1.6 is False while the output for x2 at t=0.6 is 
+True.  This does not conform to the equation for x1.
+
+
 
 
 ## Forced inputs
