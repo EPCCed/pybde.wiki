@@ -89,6 +89,20 @@ This will display the following plot:
 
 TODO - add plot
 
+## Multiple variables and delays
+
+
+## Forced inputs
+
+## Obtaining the result data
+
+
+## Convenience functions
+
+
+## Plotting results
+
+
 
 
 
