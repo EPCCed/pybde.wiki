@@ -85,11 +85,81 @@ if __name__ == "__main__":
 
 ```
 
-This will display the following plot:
+This will display the following plot showing the state of the variable
+over the duration of the simulation.
 
 [[images/one_variable_one_delay_output.png]]
 
 ## Multiple variables and delays
+
+In this example our model will contain two variable and two delays.  The model
+equations are:
+
+x1(t) = x2(t-τ1)
+x2(t) = NOT x1(t-τ2)
+
+where x1 and x2 are the model variables, t is time, and τ1 and τ1 are the time delays.
+In this example example τ1 = 1 and τ2 = 0.5.
+
+We implement this model with the following function.  Note that the first index 
+specifies the delay and the second index specifies the variable.  Here we have
+explicitly named index variables so the code looks more like the equations
+expressed above.
+
+```
+def my_two_variable_model(z):
+    x1 = 0
+    x2 = 1
+    tau1 = 0
+    tau2 = 1
+    return [z[tau1][x2], not z[tau2][x1]]
+```
+
+We wish to start the simulation with the input states shown below:
+
+[[images/two_variables_input.png]]
+
+So we specify the input times and states as:
+
+```
+input_times = [0, 1, 1.5]
+input_states = [ [True, True], [True, False], [False, False] ]
+```
+
+So the full simulation is run with the following code:
+
+```
+from pybde import BDESolver
+
+def my_two_variable_model(z):
+    x1 = 0
+    x2 = 1
+    tau1 = 0
+    tau2 = 1
+    return [z[tau1][x2], not z[tau2][x1]]
+
+def main():
+    input_times = [0, 1, 1.5]
+    input_states = [ [True, True], [True, False], [False, False] ]
+    delay_parameters = [ 1, 0.5 ]
+    start_time = 1.5
+    end_time = 6
+
+    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,  input_times, input_states)
+    my_bde_solver.solve(start_time, end_time)
+    my_bde_solver.show_plot(variable_names=['x1','x2'])
+
+if __name__ == "__main__":
+    main()
+
+```
+
+This will display the following plot showing the state of the variables
+over the duration of the simulation.  Note how the optional argument
+`variable_names` has been passed to the `show_plot` function to specify
+the labels for the variables.
+
+[[images/two_variables_output.png]]
 
 
 ## Forced inputs
