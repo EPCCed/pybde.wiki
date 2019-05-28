@@ -185,7 +185,12 @@ output does not match the equations from t=1.5 until t=2.  As an example,
 the output for x1 at t=1.6 is False while the output for x2 at t=0.6 is 
 True.  This does not conform to the equation for x1.
 
+If however, the simulation is started at t=1.6 the the output is very
+different.  The simulation will evaluate the state of the variables at
+the start time and change their state to conform to the equations and
+hence produce the simulation show here:
 
+[[images/two_variables_start_at_1.6.png]]
 
 
 ## Forced inputs
