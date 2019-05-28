@@ -146,7 +146,8 @@ def main():
     start_time = 2
     end_time = 6
 
-    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,  input_times, input_states)
+    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,  
+                              input_times, input_states)
     my_bde_solver.solve(start_time, end_time)
     my_bde_solver.show_plot(variable_names=['x1','x2'])
 
