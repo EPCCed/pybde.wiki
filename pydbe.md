@@ -247,7 +247,7 @@ def main():
                               forcing_times, forcing_states)
     my_bde_solver.solve(start_time, end_time)
 
-    # When plotting specify the variable names and the forces input names
+    # When plotting specify the variable names and the forced input names
     my_bde_solver.show_plot(['x2'],['x1'])
 
 if __name__ == "__main__":
