@@ -164,6 +164,26 @@ the labels for the variables.
 
 ## When does a simulation start?
 
+When specifying input switch points and start times it is important to 
+understand the subtle differences between when the start time corresponds
+to a input switch point or not.
+
+If the simulation start time is later than the last input switch point
+then the simulation with calculate the variable states at the start time
+and hence the states could change at this time.
+
+If the simulation start time is equal to the last input switch point
+then the simulation will not calculate the variable state at the start time
+but will do so at the next possible switch point after the start time.
+
+To illustrate the difference consider running the two variables, two delay
+model used above with a start time of t=1.5 rather than t=2 as used above.
+In this case the input switch points contains the start time so the next
+possibility for change is actually at t=2 and hence the simulation output
+will be identical to the one shown above. Note that in this situation the
+output does not match the equations from t=1.5 until t=2.  As an example,
+the output for x1 at t=1.6 is True while the output for x2 at t=0.6 is 
+False.  This does not conform to the equation for x1.
 
 
 ## Forced inputs
