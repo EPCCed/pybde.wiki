@@ -96,6 +96,7 @@ In this example our model will contain two variable and two delays.  The model
 equations are:
 
 x1(t) = x2(t-τ1)
+
 x2(t) = NOT x1(t-τ2)
 
 where x1 and x2 are the model variables, t is time, and τ1 and τ1 are the time delays.
