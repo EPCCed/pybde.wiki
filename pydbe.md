@@ -116,7 +116,7 @@ def my_two_variable_model(z):
     return [z[tau1][x2], not z[tau2][x1]]
 ```
 
-We wish to start the simulation with the input states shown below:
+We wish to start the simulation at t=2 with input states until this point as shown below:
 
 [[images/two_variables_input.png]]
 
@@ -143,7 +143,7 @@ def main():
     input_times = [0, 1, 1.5]
     input_states = [ [True, True], [True, False], [False, False] ]
     delay_parameters = [ 1, 0.5 ]
-    start_time = 1.5
+    start_time = 2
     end_time = 6
 
     my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,  input_times, input_states)
@@ -161,6 +161,9 @@ over the duration of the simulation.  Note how the optional argument
 the labels for the variables.
 
 [[images/two_variables_output.png]]
+
+## When does a simulation start?
+
 
 
 ## Forced inputs
