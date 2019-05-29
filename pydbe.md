@@ -5,7 +5,7 @@ to you write binary delay equations models in Python and simulate them.
 
 ## Install pybde
 
-```pybde``` requires Python 3.  
+```pybde``` requires Python 3.5 or above.  
 
 You can install `pybde` using `pip`:
 
@@ -266,6 +266,15 @@ Running this simulation produces the following plots:
 
 
 ## Plotting results
+
+## Numerical accuracy
+
+The implementation of `pydbe` has to compare possible switch times generated in 
+different ways to see if they are the same time.  For example, is t1+τ2 the timepoint
+as t2+τ1. To perform comparisons of floating point numbers `pydbe` uses [`math.isclose`](https://docs.python.org/3.5/library/math.html#math.isclose) function.  This function
+defines the acceptable accuracy using the `rel_tol` and `abs_tol` arguments. To specify
+non-default values for these arguments you can specify `rel_tol` and `abs_tol` arguments
+when constructing the `BDESolver` object.
 
 
 
