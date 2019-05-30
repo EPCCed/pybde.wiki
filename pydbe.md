@@ -99,7 +99,7 @@ x1(t) = x2(t-τ1)
 
 x2(t) = NOT x1(t-τ2)
 
-where x1 and x2 are the model variables, t is time, and τ1 and τ1 are the time delays.
+where x1 and x2 are the model variables, t is time, and τ1 and τ2 are the time delays.
 In this example example τ1 = 1 and τ2 = 0.5.
 
 We implement this model with the following function.  Note that the first index 
