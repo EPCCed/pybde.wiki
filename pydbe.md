@@ -313,8 +313,8 @@ my_bde_solver.print_result()
 
 As shown in the above examples `BDESolver` provides the method `show_result` to plot
 and show the result using [`matplotlib`](https://matplotlib.org/). To obtain but
-not show the `matplotlib` object you can use the `plot_result` method.  This then
-allows you to make alterations and additions to the plot as desired, for example:
+not show the `matplotlib` object you can use the `plot_result` method. This would
+allow you to save the plot to file, for example:
 
 ```
 import matplotlib.pyplot as plt
@@ -322,9 +322,8 @@ import matplotlib.pyplot as plt
 ...
 
 my_bde_solver.solve(start_time, end_time)
-plot = my_bde_solver.plot_result()
-plot.suptitle = "My brilliant simulation!"
-plot.show()
+my_bde_solver.plot_result()
+plt.savefig('my_fig.png')
 ```
 
 ## Convenience functions
