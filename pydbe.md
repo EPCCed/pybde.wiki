@@ -311,9 +311,47 @@ my_bde_solver.print_result()
 
 ## Plotting results
 
-As shown in the above examples `BDESolver` provides the method `show_result` to plot
-and show the result using [`matplotlib`](https://matplotlib.org/). To obtain but
-not show the `matplotlib` object you can use the `plot_result` method. This would
+As show in the above examples the result of a simulation can be plotted using
+[`matplotlib`](https://matplotlib.org/) by calling `BSESolver`'s `plot_result`
+method.
+
+### Plotting the inputs
+
+To show a plot of only the inputs to a simulation so they can be visually
+verified before running the simulation call the `show_inputs` method of
+the `BDESolver` class:
+
+```
+from pybde import BDESolver
+
+def my_forced_input_model(z, forced_inputs):
+    tau = 0
+    x1 = 0
+    return [ forced_inputs[tau][x1] ]
+
+def main():
+    input_times = [0]
+    input_states = [[True]]
+    delay_parameters = [ 0.3 ]
+    start_time = 0.5
+    end_time = 3
+
+    forcing_times = [0, 0.5, 1, 1.5, 2, 2.5, 3]
+    forcing_states = [[False], [True], [False], [True], [False], [True], [False]]
+
+    my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,
+                              input_times, input_states,
+                              forcing_times, forcing_states)
+
+    my_bde_solver.show_inputs()
+
+if __name__ == "__main__":
+    main()
+```
+
+### Saving plots to file
+
+To construct not show the `matplotlib` object you can use the `plot_result` method. This would
 allow you to save the plot to file, for example:
 
 ```
@@ -325,6 +363,7 @@ my_bde_solver.solve(start_time, end_time)
 my_bde_solver.plot_result()
 plt.savefig('my_fig.png')
 ```
+
 
 ## Convenience functions
 
