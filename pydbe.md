@@ -265,8 +265,26 @@ and variable states.  The fist list contains the times of all switch points (inc
 the input switch points and also the final time of the simulation).  The second list
 contains lists of variable states for each switch time point.
 
+For example, for the two variables and two delays example show above we can obtain
+and print the results with code such as:
 
+```
+result_t, result_y = my_bde_solver.solve(start_time, end_time)
 
+print("result_t: {}".format(result_t))
+print("result_y = {}".format(result_y))
+```
+
+This would output:
+
+```
+result_t: [0, 1, 1.5, 2, 3, 3.5, 4.5, 5.0, 6.0]
+result_y = [[True, True], [True, False], [False, False], [False, True], [True, True], [True, False], [False, False], [False, True], [True, True]]
+```
+
+Which corresponds to the following plot:
+
+[[images/two_variables_output.png]]
 
 
 ## Convenience functions
