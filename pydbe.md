@@ -409,9 +409,21 @@ t_plot_data = [0, 1, 1, 1.5, 1.5, 2, 2, 3, 3, 3.5, 3.5, 4.5, 4.5, 5.0, 5.0, 6.0,
 y_plot_data = [[True, True], [True, True], [True, False], [True, False], [False, False], [False, False], [False, True], [False, True], [True, True], [True, True], [True, False], [True, False], [False, False], [False, False], [False, True], [False, True], [True, True]]
 ```
 
+### `to_logical`
 
+The static `to_logical` method can be used to convert a list of 1s and 0s into the
+list of `True` and `False`.  When specifying longer input sequences it is often
+more readable to use 1s and 0s. For example:
 
-### 
+```
+input_states = [ [True, True], [True, False], [False, False] ]
+```
+
+Can be replaced with
+
+```
+input_state = BDESolver.to_logical([[1, 1], [1, 0], [0, 0]]
+```
 
 
 ## Numerical accuracy
