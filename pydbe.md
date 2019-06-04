@@ -78,7 +78,7 @@ def main():
 
     my_bde_solver = BDESolver(my_model, input_times, input_states, delay_parameters)
     my_bde_solver.solve(start_time, end_time)
-    my_bde_solver.show_plot()
+    my_bde_solver.show_result()
 
 if __name__ == "__main__":
     main()
@@ -149,7 +149,7 @@ def main():
     my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,  
                               input_times, input_states)
     my_bde_solver.solve(start_time, end_time)
-    my_bde_solver.show_plot(variable_names=['x1','x2'])
+    my_bde_solver.show_result(variable_names=['x1','x2'])
 
 if __name__ == "__main__":
     main()
@@ -246,7 +246,7 @@ def main():
                               forcing_times, forcing_states)
     my_bde_solver.solve(start_time, end_time)
 
-    my_bde_solver.show_plot(variable_names=['x2'], forcing_variable_names=['x1'])
+    my_bde_solver.show_result(variable_names=['x2'], forcing_variable_names=['x1'])
 
 if __name__ == "__main__":
     main()
@@ -309,10 +309,25 @@ my_bde_solver.solve(start_time, end_time)
 my_bde_solver.print_result()
 ```
 
-## Convenience functions
-
-
 ## Plotting results
+
+As shown in the above examples `BDESolver` provides the method `show_result` to plot
+and show the result using `[`matplotlib`](https://matplotlib.org/). To obtain but
+not show the `matplotlib` object you can use the `plot_result` method.  This then
+allows you to make alterations and additions to the plot as desired, for example:
+
+```
+import matplotlib.pyplot as plt
+
+...
+
+my_bde_solver.solve(start_time, end_time)
+plot = my_bde_solver.plot_result()
+plot.title = "My brilliant simulation!"
+plot.show()
+```
+
+## Convenience functions
 
 ## Numerical accuracy
 
