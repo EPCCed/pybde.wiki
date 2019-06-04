@@ -286,6 +286,28 @@ Which corresponds to the following plot:
 
 [[images/two_variables_output.png]]
 
+Another way to print out the result is to use the `print_result` method which will print the
+result over multiple lines in a format that may be easier to read.  The following code
+does this:
+
+```
+    0.00 ->     1.00 : T T 
+    1.00 ->     1.50 : T F 
+    1.50 ->     2.00 : F F 
+    2.00 ->     3.00 : F T 
+    3.00 ->     3.50 : T T 
+    3.50 ->     4.50 : T F 
+    4.50 ->     5.00 : F F 
+    5.00 ->     6.00 : F T 
+    6.00 ->     6.00 : T T 
+```
+
+and produces output like:
+
+```
+my_bde_solver.solve(start_time, end_time)
+my_bde_solver.print_result()
+```
 
 ## Convenience functions
 
