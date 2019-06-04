@@ -260,6 +260,14 @@ Running this simulation produces the following plots:
 
 ## Obtaining the result data
 
+The `solve` method of `BDESolver` returns two lists which contain the switch points 
+and variable states.  The fist list contains the times of all switch points (including
+the input switch points and also the final time of the simulation).  The second list
+contains lists of variable states for each switch time point.
+
+
+
+
 
 ## Convenience functions
 
