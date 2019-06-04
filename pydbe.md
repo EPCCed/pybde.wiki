@@ -312,7 +312,7 @@ my_bde_solver.print_result()
 ## Plotting results
 
 As show in the above examples the result of a simulation can be plotted using
-[`matplotlib`](https://matplotlib.org/) by calling `BSESolver`'s `plot_result`
+[`matplotlib`](https://matplotlib.org/) by calling `BSESolver`'s `show_result`
 method.
 
 ### Plotting the inputs
@@ -366,6 +366,53 @@ plt.savefig('my_fig.png')
 
 
 ## Convenience functions
+
+`BDESolver` provides a number of convenience functions the may be useful
+to users.  These are discussed here.
+
+### `to_plots`
+
+The static `to_plots` method converts switch point data into data suitable
+for plotting on graphs. It is used inside the `show_result` and `plot_result`
+methods but can also be useful to users who wish to plot results using a
+different plotting package or wish to have more control over the configuration
+of their plots.  The method takes a list of switch time points and a 
+list of lists of variable states at these time points and returns an list
+of time values to plot and list of lists with the variable states at these
+time points. Essentially, the function just replicates each value in the
+lists so as to produce the sharp edge plots required.
+
+For example, using the two variables and two delays example:
+
+```
+    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,
+                              input_times, input_states)
+
+    result_t, result_y = my_bde_solver.solve(start_time, end_time)
+
+    print("result_t: {}".format(result_t))
+    print("result_y = {}".format(result_y))
+
+    t_plot_data, y_plot_data = BDESolver.to_plot(result_t, result_y)
+
+    print("t_plot_data = {}".format(t_plot_data))
+    print("y_plot_data = {}".format(y_plot_data))
+```
+
+produces
+
+```
+result_t: [0, 1, 1.5, 2, 3, 3.5, 4.5, 5.0, 6.0]
+result_y = [[True, True], [True, False], [False, False], [False, True], [True, True], [True, False], [False, False], [False, True], [True, True]]
+
+t_plot_data = [0, 1, 1, 1.5, 1.5, 2, 2, 3, 3, 3.5, 3.5, 4.5, 4.5, 5.0, 5.0, 6.0, 6.0]
+y_plot_data = [[True, True], [True, True], [True, False], [True, False], [False, False], [False, False], [False, True], [False, True], [True, True], [True, True], [True, False], [True, False], [False, False], [False, False], [False, True], [False, True], [True, True]]
+```
+
+
+
+### 
+
 
 ## Numerical accuracy
 
