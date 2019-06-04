@@ -312,7 +312,7 @@ my_bde_solver.print_result()
 ## Plotting results
 
 As shown in the above examples `BDESolver` provides the method `show_result` to plot
-and show the result using `[`matplotlib`](https://matplotlib.org/). To obtain but
+and show the result using [`matplotlib`](https://matplotlib.org/). To obtain but
 not show the `matplotlib` object you can use the `plot_result` method.  This then
 allows you to make alterations and additions to the plot as desired, for example:
 
