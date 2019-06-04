@@ -323,7 +323,7 @@ import matplotlib.pyplot as plt
 
 my_bde_solver.solve(start_time, end_time)
 plot = my_bde_solver.plot_result()
-plot.title = "My brilliant simulation!"
+plot.suptitle = "My brilliant simulation!"
 plot.show()
 ```
 
