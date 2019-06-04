@@ -199,8 +199,7 @@ input_states = [ [True] ]
 
 The inputs to the simulation are shown in the following plot:
 
-TODO: THE PLOT
-
+[[images/inputs_plot.png]]
 
 When using forcing inputs the state of forcing inputs are the various
 time delays is passed to the model function as a second 
