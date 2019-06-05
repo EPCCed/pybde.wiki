@@ -1,1 +1,1 @@
-Welcome to the pybde wiki!
+[pybde]
