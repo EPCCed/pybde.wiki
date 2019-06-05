@@ -1,6 +1,6 @@
 ## Introduction
 
-Binary Delay Equations (BDEs) can be used to model a variety of problem.  ```pybde``` allows
+Binary Delay Equations (BDEs) can be used to model a variety of problems.  ```pybde``` allows
 to you write binary delay equations models in Python and simulate them.
 
 ## Install pybde
