@@ -422,7 +422,7 @@ input_states = [ [True, True], [True, False], [False, False] ]
 Can be replaced with
 
 ```
-input_state = BDESolver.to_logical([[1, 1], [1, 0], [0, 0]]
+input_states = BDESolver.to_logical([[1, 1], [1, 0], [0, 0]]
 ```
 
 
