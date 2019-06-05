@@ -425,6 +425,16 @@ Can be replaced with
 input_states = BDESolver.to_logical([[1, 1], [1, 0], [0, 0]]
 ```
 
+## Logging
+
+`pybde` using Python's [logging library](https://docs.python.org/3/library/logging.html) to provide
+some debug logging. For example, the following line can be used to turn own debug logging:
+
+```
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+```
 
 ## Numerical accuracy
 
