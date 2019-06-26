@@ -217,18 +217,17 @@ x1_input = BooleanTimeSeries([0, 0.5, 1, 1.5, 2, 2.5, 3], [False, True, False, T
 
 
 Given that x1 is a forcing variable the only normal variable will be
-x2.  The following code initialised it to `True`:
+x2.  The following code initialises it to `True` for 0.5 time units:
 
 ```
-input_times = [0]
-input_states = [ [True] ]
+x2_history = BooleanTimeSeries([0], [True], 0.5)
 ```
 
 The inputs to the simulation are shown in the following plot:
 
 [[images/v1.0/forcing_input_before.png]]
 
-When using forcing inputs the state of forcing inputs are the various
+When using forcing inputs the state of forcing inputs at the various
 time delays is passed to the model function as a second 
 argument.  The model function is therefore:
 
@@ -243,9 +242,10 @@ To run the simulation is very similar to before except the forcing inputs
 must be passed when constructing the ```BDESolver``` object:
 
 ```
-my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,  
-                          input_times, input_states, 
-                          forcing_times, forcing_states)
+my_bde_solver = BDESolver(my_forcing_input_model, 
+                          delay_parameters, 
+                          [x2_history], 
+                          [x1_input])
 ```
 
 The whole code is:
@@ -272,8 +272,10 @@ def main():
     delay_parameters = [0.3]
     end_time = 3
 
-    my_bde_solver = \
-        BDESolver(my_forcing_input_model, delay_parameters, [x2_history], [x1_input])
+    my_bde_solver = BDESolver(my_forcing_input_model, 
+                              delay_parameters, 
+                              [x2_history], 
+                              [x1_input])
     my_bde_solver.solve(end_time)
 
     my_bde_solver.show_result()
@@ -284,7 +286,7 @@ if __name__ == "__main__":
 ```
 
 
-Running this simulation produces the following plots:
+Running this simulation produces the following plot:
 
 [[images/v1.0/forcing_input_after.png]]
 
