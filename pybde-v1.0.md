@@ -91,7 +91,7 @@ if __name__ == "__main__":
 This will display the following plot showing the state of the variable
 over the duration of the simulation.
 
-[[images/v1.0/one_variable.png]]
+[[images/v1.0/single_variable_output.png]]
 
 ## Multiple variables and delays
 
@@ -121,7 +121,7 @@ def my_two_variable_model(z):
 
 We wish to start the simulation at t=2 with input states until this point as shown below:
 
-[[images/two_variables_input.png]]
+[[images/two_variables_history.png]]
 
 So we specify the history of variables x1 and x2 as:
 
@@ -179,7 +179,7 @@ if __name__ == "__main__":
 This will display the following plot showing the state of the variables
 over the duration of the simulation.
 
-[[images/two_variables_output.png]]
+[[images/v1.0/two_variables_output.png]]
 
 ## Forcing inputs
 
