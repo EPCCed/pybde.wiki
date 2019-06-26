@@ -123,17 +123,28 @@ We wish to start the simulation at t=2 with input states until this point as sho
 
 [[images/two_variables_input.png]]
 
-So we specify the input times and states as:
+So we specify the history of variables x1 and x2 as:
 
 ```
-input_times = [0, 1, 1.5]
-input_states = [ [True, True], [True, False], [False, False] ]
+    x1_history = BooleanTimeSeries([0, 1.5], [True, False], 2)
+    x2_history = BooleanTimeSeries([0, 1], [True, False], 2)
+```
+
+To distinguish the variables when plotting results we can give them
+labels and matlplotlib plotting styles:
+
+```
+    x1_history.label = "x1"
+    x1_history.style = "-r"
+    x2_history.label = "x2"
+    x2_history.style = "-b"
 ```
 
 So the full simulation is run with the following code:
 
 ```
-from pybde import BDESolver
+from pybde import BDESolver, BooleanTimeSeries
+
 
 def my_two_variable_model(z):
     x1 = 0
@@ -142,27 +153,31 @@ def my_two_variable_model(z):
     tau2 = 1
     return [z[tau1][x2], not z[tau2][x1]]
 
+
 def main():
-    input_times = [0, 1, 1.5]
-    input_states = [ [True, True], [True, False], [False, False] ]
-    delay_parameters = [ 1, 0.5 ]
-    start_time = 2
+    x1_history = BooleanTimeSeries([0, 1.5], [True, False], 2)
+    x2_history = BooleanTimeSeries([0, 1], [True, False], 2)
+
+    x1_history.label = "x1"
+    x1_history.style = "-r"
+    x2_history.label = "x2"
+    x2_history.style = "-b"
+
+    delay_parameters = [1, 0.5]
+
     end_time = 6
 
-    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,  
-                              input_times, input_states)
-    my_bde_solver.solve(start_time, end_time)
-    my_bde_solver.show_result(variable_names=['x1','x2'])
+    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,[x1_history, x2_history])
+    my_bde_solver.solve(end_time)
+    my_bde_solver.show_result()
+
 
 if __name__ == "__main__":
     main()
-
 ```
 
 This will display the following plot showing the state of the variables
-over the duration of the simulation.  Note how the optional argument
-`variable_names` has been passed to the `show_plot` function to specify
-the labels for the variables.
+over the duration of the simulation.
 
 [[images/two_variables_output.png]]
 
