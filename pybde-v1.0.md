@@ -203,9 +203,18 @@ starting state and switch points for the whole simulation.
 For a three second simulation this can be defined as:
 
 ```
-forcing_times = [ 0, 0.5, 1, 1.5, 2, 2.5, 3 ]
-forcing_states = [[False], [True], [False], [True], [False], [True], [False]
+x1_input = BooleanTimeSeries([0, 0.5, 1, 1.5, 2, 2.5, 3], [False], 3)
 ```
+
+Note that in the code above we only specify the initial Boolean state rather than
+all seven Boolean states.  If the length of the state list is smaller than the length
+of the timepoint list then the state list is simply extended with alternative True
+and False values.  The above code is identical to:
+
+```
+x1_input = BooleanTimeSeries([0, 0.5, 1, 1.5, 2, 2.5, 3], [False, True, False, True, False, True, False], 3)
+```
+
 
 Given that x1 is a forcing variable the only normal variable will be
 x2.  The following code initialised it to `True`:
@@ -217,7 +226,7 @@ input_states = [ [True] ]
 
 The inputs to the simulation are shown in the following plot:
 
-[[images/v1.0/forcing_inputs_before.png]]
+[[images/v1.0/forcing_input_before.png]]
 
 When using forcing inputs the state of forcing inputs are the various
 time delays is passed to the model function as a second 
@@ -277,7 +286,7 @@ if __name__ == "__main__":
 
 Running this simulation produces the following plots:
 
-[[images/v1.0/forcing_inputs_after.png]]
+[[images/v1.0/forcing_input_after.png]]
 
 
 ## Obtaining the result data
