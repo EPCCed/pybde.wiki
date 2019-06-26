@@ -121,7 +121,7 @@ def my_two_variable_model(z):
 
 We wish to start the simulation at t=2 with input states until this point as shown below:
 
-[[images/two_variables_history.png]]
+[[images/v1.0/two_variables_history.png]]
 
 So we specify the history of variables x1 and x2 as:
 
