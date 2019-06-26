@@ -217,7 +217,7 @@ input_states = [ [True] ]
 
 The inputs to the simulation are shown in the following plot:
 
-[[images/inputs_plot.png]]
+[[images/v1.0/forcing_inputs_before.png]]
 
 When using forcing inputs the state of forcing inputs are the various
 time delays is passed to the model function as a second 
@@ -242,29 +242,33 @@ my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,
 The whole code is:
 
 ```
-from pybde import BDESolver
+from pybde import BDESolver, BooleanTimeSeries
 
-def my_forced_input_model(z, forced_inputs):
+
+def my_forcing_input_model(z, forcing_inputs):
     tau = 0
     x1 = 0
-    return [ forced_inputs[tau][x1] ]
+    return [ forcing_inputs[tau][x1] ]
+
 
 def main():
-    input_times = [0]
-    input_states = [[True]]
-    delay_parameters = [ 0.3 ]
-    start_time = 0.5
+    x2_history = BooleanTimeSeries([0], [True], 0.5)
+    x2_history.label = 'x2'
+    x2_history.style = '-r'
+
+    x1_input = BooleanTimeSeries([0, 0.5, 1, 1.5, 2, 2.5, 3], [False], 3)
+    x1_input.label = 'x1'
+    x1_input.style = '-b'
+
+    delay_parameters = [0.3]
     end_time = 3
 
-    forcing_times = [0, 0.5, 1, 1.5, 2, 2.5, 3]
-    forcing_states = [[False], [True], [False], [True], [False], [True], [False]]
+    my_bde_solver = \
+        BDESolver(my_forcing_input_model, delay_parameters, [x2_history], [x1_input])
+    my_bde_solver.solve(end_time)
 
-    my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,
-                              input_times, input_states,
-                              forcing_times, forcing_states)
-    my_bde_solver.solve(start_time, end_time)
+    my_bde_solver.show_result()
 
-    my_bde_solver.show_result(variable_names=['x2'], forcing_variable_names=['x1'])
 
 if __name__ == "__main__":
     main()
@@ -273,7 +277,7 @@ if __name__ == "__main__":
 
 Running this simulation produces the following plots:
 
-[[images/forcing_inputs_output.png]]
+[[images/v1.0/forcing_inputs_after.png]]
 
 
 ## Obtaining the result data
