@@ -35,17 +35,20 @@ def my_model(z):
 ```
 
 To simulate this model we must provide:
-* the state of the variables at time t=0 and at any other switch points before the start of the simulation,
-* the time delays,
-* the start time for the simulation, and
+* the history of the state variables prior to the start of the simulation,
+* the time delays, and
 * the end time for the simulation.
 
-Our model has only one variable and we will specify its value only at t=0 so the input states and input
-times will be:
+Our model has only one variable and we will specify its history from t=0 until t=1.  We 
+define this as a Boolean time series specifying:
+* a list of time points where the state changes, 
+* a corresponding list of the new variable state at each of these time points, and
+* the final time point for the time series.
+
+The code to do this is:
 
 ```
-input_states = [ [True] ]
-input_times = [ 0 ]
+history = BooleanTimeSeries([0], [True], 1)
 ```
 
 We only have a single delay parameter in this model and its value is 1 so the delay_parameters list is:
@@ -53,36 +56,36 @@ We only have a single delay parameter in this model and its value is 1 so the de
 delay_parameters = [ 1 ]
 ```
 
-The start time of our simulation will be t=1 and the end time will be t=5:
+Our simulation will run from the end of the defined history (t=1) and will end at time t=5:
 ```
-start_time = 1
 end_time = 5
 ```
 
-Note that the start time must be greater than or equal to the maximum delay parameter.
+Note that the history must last at least a long as the maximum delay parameter.  In this case both are 1 seconds
+so this is valid.
 
 Putting this altogether gives:
 
 ```
-from pybde import BDESolver
+from pybde import BDESolver, BooleanTimeSeries
+
 
 def my_model(z):
-    return [ not z[0][0] ]
+    return [not z[0][0]]
+
 
 def main():
-    input_states = [ [True] ]
-    input_times = [ 0 ]
-    delay_parameters = [ 1 ]
-    start_time = 1
+    history = BooleanTimeSeries([0], [True], 1)
+    delay_parameters = [1]
     end_time = 5
 
-    my_bde_solver = BDESolver(my_model, input_times, input_states, delay_parameters)
-    my_bde_solver.solve(start_time, end_time)
+    my_bde_solver = BDESolver(my_model, delay_parameters, [history])
+    my_bde_solver.solve(end_time)
     my_bde_solver.show_result()
+
 
 if __name__ == "__main__":
     main()
-
 ```
 
 This will display the following plot showing the state of the variable
