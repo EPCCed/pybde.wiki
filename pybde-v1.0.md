@@ -91,7 +91,7 @@ if __name__ == "__main__":
 This will display the following plot showing the state of the variable
 over the duration of the simulation.
 
-[[images/one_variable_one_delay_output.png]]
+[[images/v1.0/one_variable.png]]
 
 ## Multiple variables and delays
 
