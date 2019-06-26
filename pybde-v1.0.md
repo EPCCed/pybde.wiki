@@ -119,25 +119,25 @@ def my_two_variable_model(z):
     return [z[tau1][x2], not z[tau2][x1]]
 ```
 
-We wish to start the simulation at t=2 with input states until this point as shown below:
+We wish to start the simulation at t=2 with input history until this point as shown below:
 
 [[images/v1.0/two_variables_history.png]]
 
 So we specify the history of variables x1 and x2 as:
 
 ```
-    x1_history = BooleanTimeSeries([0, 1.5], [True, False], 2)
-    x2_history = BooleanTimeSeries([0, 1], [True, False], 2)
+x1_history = BooleanTimeSeries([0, 1.5], [True, False], 2)
+x2_history = BooleanTimeSeries([0, 1], [True, False], 2)
 ```
 
 To distinguish the variables when plotting results we can give them
 labels and matlplotlib plotting styles:
 
 ```
-    x1_history.label = "x1"
-    x1_history.style = "-r"
-    x2_history.label = "x2"
-    x2_history.style = "-b"
+x1_history.label = "x1"
+x1_history.style = "-r"
+x2_history.label = "x2"
+x2_history.style = "-b"
 ```
 
 So the full simulation is run with the following code:
