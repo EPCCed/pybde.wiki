@@ -634,10 +634,22 @@ t=[0, 1.0, 2.0], y=[True, False, True], end=3
 t=[0, 1.5, 2.5], y=[True, False, True], end=3
 ```
 
-## Points to note
+## Do not include switch points at the end of variable's history
 
-TODO - switch points at the end of history is a no-no.  Similarly thresholding issue.
+When running a simulation the input history time series must not end on a switch point.
+This is because when the simulation starts from the time point the model equations may
+contradict the history state at this point. To avoid this simply remove the final switch
+point from the history.  This can be easily achieved using the `cut` function which
+by default removes any switch point at the end of the time series duration.  For example:
 
+```
+> hist = BooleanTimeSeries([0,1,2], [True], 2)
+> print(hist)
+t=[0, 1, 2], y=[True, False, True], end=2
+> hist = hist.cut(0,hist.end)
+> print(hist)
+t=[0, 1], y=[True, False], end=2
+```
 
 ## Logging
 
@@ -658,6 +670,11 @@ as t2+τ1. To perform comparisons of floating point numbers `pydbe` uses [`math.
 defines the acceptable accuracy using the `rel_tol` and `abs_tol` arguments. To specify
 non-default values for these arguments you can specify `rel_tol` and `abs_tol` arguments
 when constructing the `BDESolver` object.
+
+The `BooleanTimeSeries` class also performs some floating point comparisons and adopts
+the same approach a `BSESolver`.  To alter the default relative and absolute tolerances
+for the `BooleanTimeSeries` class set the `rel_tol` and `abs_tol` static attributes of
+the class.
 
 ## Acknowledgements
 
