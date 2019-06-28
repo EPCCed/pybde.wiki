@@ -290,10 +290,59 @@ Running this simulation produces the following plot:
 
 [[images/v1.0/forcing_input_after.png]]
 
+## Plotting and printing result data
+
+The `BDESolver` class provides basic methods to plot or print results. These
+can be useful to quickly see the result of a simulation. For more detailed
+analysis of the results see the `BooleanTimeSeries` convenience functions
+below.
+
+### `plot_result()`
+
+`plot_result` plots the variable state and any forcing inputs to a single
+plot. Line styles and labels are taken from the `BooleanTimeSeries` objects 
+passed to the solver. The plot will not be displayed.  Use `matplotlib` functions
+to display or save the plot.  For example:
+
+```
+import matplotlib.pyplot as plt
+
+...
+
+plt.figure(figsize=(5, 2))
+my_bde_solver.plot_result()
+plt.savefig("result_plot.png")
+```
+
+### `show_result()`
+
+`show_result` is similar to `plot_result` except the `show()` function is called
+to display the plot.
+
+### `print_result(file=sys.stdout)`
+
+```print_result` prints the state of the variables at each switch point producing
+output such as:
+
+```
+    0.00 ->     1.00 : T T 
+    1.00 ->     1.50 : T F 
+    1.50 ->     2.00 : F F 
+    2.00 ->     3.00 : F T 
+    3.00 ->     3.50 : T T 
+    3.50 ->     4.50 : T F 
+    4.50 ->     5.00 : F F 
+    5.00 ->     6.00 : F T 
+    6.00 ->     6.00 : T T 
+```
+
+By default the method prints to standard output but alternative outputs can be
+specified using the `file` argument.
+
 
 ## Obtaining the result data
 
-The `solve` method of `BDESolver` returns a list containing a BooleanTimeSeries
+The `solve` method of `BDESolver` returns a list containing a `BooleanTimeSeries`
 object for each of the variables.
 
 You can obtain and process the results with code such as:
@@ -310,8 +359,35 @@ Or you can explicitly obtain the time series for each variable using code such a
 [x1_result, x2_result] = my_bde_solver.solve(end_time)
 ```
 
+
+
 ## `BooleanTimeSeries` convenience functions
 
+The `BooleanTimeSeries` class includes various convenience functions that help
+processing and manipulating Boolean time series data.  These are documented
+here.
+
+### plot
+
+### show
+
+### to_plot_data
+
+### plot_many
+
+### show_many
+
+### absolute_threshold
+
+### relative_threshold
+
+### cut
+
+### hamming_distance
+
+### merge
+
+### unmerge
 
 
 HERE...
