@@ -511,7 +511,7 @@ produces:
 t=[0, 0.5, 2.1666666666666665, 3.5], y=[False, True, False, True], end=4
 ```
 
-### cut(self, new_start, new_end, keep_switch_on_end=False)
+### cut(new_start, new_end, keep_switch_on_end=False)
 
 The `cut` method return a new `BooleanTimeSeries` which is a sub-series of the original
 series. The returned series will run from the specified new start time to the specified
@@ -521,24 +521,91 @@ the `keep_switch_on_end` flag can be set to `True` to keep such state switches.
 For example:
 
 ```
-bts = BooleanTimeSeries([0,1,2,3,4,5,6], [True], 7)
+> from pybde import BooleanTimeSeries
+> bts = BooleanTimeSeries([0,1,2,3,4,5,6], [True], 7)
+> print(bts)
+t=[0, 1, 2, 3, 4, 5, 6], y=[True, False, True, False, True, False, True], end=7
 
-print(bts.cut(0, 6))
+> print( bts.cut(0,6) )
+t=[0, 1, 2, 3, 4, 5], y=[True, False, True, False, True, False], end=6
 
-bts.cut(0, 6, keep_switch_on_end=True)
-BooleanTimeSeries([0, 1, 2, 3, 4, 5, 6],[True, False, True, False, True, False, True],6,None,None)
+> print( bts.cut(0, 6, keep_switch_on_end=True) )
+t=[0, 1, 2, 3, 4, 5, 6], y=[True, False, True, False, True, False, True], end=6
 
-bts.cut(1.5, 4.5)
-BooleanTimeSeries([1.5, 2, 3, 4],[False, True, False, True],4.5,None,None)
+> print( bts.cut(1.5, 4.5) )
+t=[1.5, 2, 3, 4], y=[False, True, False, True], end=4.5
 ```
 
+### hamming_distance(boolean_time_series)
 
-### hamming_distance
+The `hamming_distance` method compares the Boolean Time Series with another 
+Boolean time series and returns the total duration for which they differ.
+Two time series that are identical will have a Hamming distance of zero.
 
-### merge
+For example:
 
-### unmerge
+```
+> from pybde import BooleanTimeSeries
+> bts = BooleanTimeSeries([0,1,2,3,4,5,6], [True], 7)
+> print(bts.hamming_distance(bts))
+0.0
 
+> bts2 = BooleanTimeSeries([0,1.5,2,3,4.3,5,6], [True], 7)
+print(bts.hamming_distance(bts2))
+0.8
+```
+
+### merge(list_of_time_series)
+
+The static `merge` method takes a list of BooleanTimeSeries objects and outputs
+two lists.  The first list is the switch point times and the second list is
+a list of lists of the state variables at these time points.
+
+For example:
+
+```
+from pybde import BooleanTimeSeries
+
+bts1 = BooleanTimeSeries([0, 1.0, 2.0], [True], 3)
+bts2 = BooleanTimeSeries([0, 1.5, 2.5], [True], 3)
+
+t, y = BooleanTimeSeries.merge([bts1, bts2])
+
+print('t = {}'.format(t))
+print('y = {}'.format(y))
+```
+
+outputs:
+
+```
+t = [0, 1.0, 1.5, 2.0, 2.5]
+y = [[True, True], [False, True], [False, False], [True, False], [True, True]]
+```
+
+### unmerge(list_of_switch_timepoints, list_of_lists_of_variable_states, end)
+
+The static function `unmerge` is the opposite of `merge`. `unmerge` takes as input 
+a list a switch point times, a list of list of variable states at these
+time points and the time series end time and returns a list of BooleanTimeSeries objects.
+
+For example:
+
+```
+from pybde import BooleanTimeSeries
+
+t = [0, 1.0, 1.5, 2.0, 2.5]
+y = [[True, True], [False, True], [False, False], [True, False], [True, True]]
+
+for bts in BooleanTimeSeries.unmerge(t, y, 3):
+    print(bts)
+```
+
+outputs
+
+```
+t=[0, 1.0, 2.0], y=[True, False, True], end=3
+t=[0, 1.5, 2.5], y=[True, False, True], end=3
+```
 
 ## Points to note
 
