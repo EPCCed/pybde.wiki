@@ -458,6 +458,10 @@ numerical time series data. An absolute threshold value is specified above
 which the Boolean time series will be `True` and below which the Boolean time
 series will be `False`.
 
+Input parameter `t` must be either a list of numeric values or a numpy array of
+numeric values. Input parameter `y` must be either a list of `bool` values
+or a numpy array of `bool` values.
+
 Linear interpolation is used to determine when the time at which the state
 changes.
 
@@ -488,6 +492,10 @@ which the Boolean time series will be `True` and below which the Boolean time
 series will be `False`.  The absolute threshold value used is calculated
 as `(max(y)-min(y))*threshold + min(y)`.  The specified threshold parameter
 should be a number between 0 and 1.
+
+Input parameter `t` must be either a list of numeric values or a numpy array of
+numeric values. Input parameter `y` must be either a list of `bool` values
+or a numpy array of `bool` values.
 
 Linear interpolation is used to determine when the time at which the state
 changes.
