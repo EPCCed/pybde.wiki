@@ -293,7 +293,30 @@ Running this simulation produces the following plot:
 
 ## Obtaining the result data
 
-The `solve` method of `BDESolver` returns two lists which contain the switch points 
+The `solve` method of `BDESolver` returns a list containing a BooleanTimeSeries
+object for each of the variables.
+
+You can obtain and process the results with code such as:
+
+```
+result = my_bde_solver.solve(end_time)
+for bts in result:
+    print(bts)
+```
+
+Or you can explicitly obtain the time series for each variable using code such as:
+
+```
+[x1_result, x2_result] = my_bde_solver.solve(end_time)
+```
+
+## `BooleanTimeSeries` convenience functions
+
+
+
+HERE...
+
+two lists which contain the switch points 
 and variable states.  The fist list contains the times of all switch points (including
 the input switch points and also the final time of the simulation).  The second list
 contains lists of variable states for each switch time point.
