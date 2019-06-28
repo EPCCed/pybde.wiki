@@ -321,7 +321,7 @@ to display the plot.
 
 ### `print_result(file=sys.stdout)`
 
-```print_result` prints the state of the variables at each switch point producing
+`print_result` prints the state of the variables at each switch point producing
 output such as:
 
 ```
@@ -367,15 +367,54 @@ The `BooleanTimeSeries` class includes various convenience functions that help
 processing and manipulating Boolean time series data.  These are documented
 here.
 
-### plot
+### plot(offset=0, scale=1)
 
-### show
+Plots the Boolean time series to a `matplotlib` plot. If present the plot
+label and line style are taken from the `label` and `style` attributes of this
+`BooleanTimeSeries` instance.
 
-### to_plot_data
+The plot will not be displayed. To show or save the plot use the appropriate
+`matplotlib` functionality.
 
-### plot_many
+The `offset` parameter can be used to specify an offset from 0 and 1 at which
+to plot the line.  This can be very useful if plotting multiple Boolean time
+series on the same plot.
 
-### show_many
+The `scale` parameter can be used to specify that the value to plot for `True`
+is a value other than 1.  This can be useful when plotting Boolean time series
+alongside experimental data.
+
+### show(offset=0, scale=1)
+
+`show` is similar to `plot` expect the matplotlib `show` method will be called
+to display the plot.
+
+### plot_many(list_of_time_series, offset=0.05)
+
+Static method that plots multiple Boolean time series in a single plot. The offset
+parameter is used to specify the offset between plots in the y axis.
+
+Example of usage:
+
+```
+import matplotlib.pyplot as plt
+
+...
+
+plt.figure(figsize=(5, 2))
+list_of_boolean_time_series = my_bde_solver.solve(end_time)
+BooleanTimeSeries.plot_many(list_of_boolean_time_series, offset=0.1)
+plt.savefig("result_plot.png")
+```
+
+
+### show_many(list_of_time_series, offset=0.05)
+
+Static method that is similar to `plot_many` but calls the `matplotlib` `show`
+function to display the plot.
+
+### to_plot_data(
+
 
 ### absolute_threshold
 
