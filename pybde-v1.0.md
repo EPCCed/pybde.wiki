@@ -377,7 +377,10 @@ The `list_of_switch_point_times` parameter may be a list of numeric values or
 a numpy array of numeric values.
 
 The `list_of_variable_state` may be a list of `bool` values or a numpy array
-of `bool` values.
+of `bool` values. To save specifying a list of alternating `True` and `False`
+values it is possible to specify a list with just the first state value and
+this will automatically be padded out with alternating Boolean values for
+each specified switch point.
 
 The optional `label` parameter specifies a label to use when plotting the data.
 The value also be accessed and set using the class's `label` attribute.
