@@ -484,7 +484,7 @@ Input parameter `t` must be either a list of numeric values or a numpy array of
 numeric values. Input parameter `y` must be either a list of `bool` values
 or a numpy array of `bool` values.
 
-Linear interpolation is used to determine when the time at which the state
+Linear interpolation is used to determine the time at which the state
 changes.
 
 For example:
@@ -519,7 +519,7 @@ Input parameter `t` must be either a list of numeric values or a numpy array of
 numeric values. Input parameter `y` must be either a list of `bool` values
 or a numpy array of `bool` values.
 
-Linear interpolation is used to determine when the time at which the state
+Linear interpolation is used to determine the time at which the state
 changes.
 
 For example:
