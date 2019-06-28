@@ -511,7 +511,27 @@ produces:
 t=[0, 0.5, 2.1666666666666665, 3.5], y=[False, True, False, True], end=4
 ```
 
-### cut
+### cut(self, new_start, new_end, keep_switch_on_end=False)
+
+The `cut` method return a new `BooleanTimeSeries` which is a sub-series of the original
+series. The returned series will run from the specified new start time to the specified
+new end time. By default a state switch that occurs on the new end time will be omitted,
+the `keep_switch_on_end` flag can be set to `True` to keep such state switches.
+
+For example:
+
+```
+bts = BooleanTimeSeries([0,1,2,3,4,5,6], [True], 7)
+
+print(bts.cut(0, 6))
+
+bts.cut(0, 6, keep_switch_on_end=True)
+BooleanTimeSeries([0, 1, 2, 3, 4, 5, 6],[True, False, True, False, True, False, True],6,None,None)
+
+bts.cut(1.5, 4.5)
+BooleanTimeSeries([1.5, 2, 3, 4],[False, True, False, True],4.5,None,None)
+```
+
 
 ### hamming_distance
 
@@ -520,172 +540,10 @@ t=[0, 0.5, 2.1666666666666665, 3.5], y=[False, True, False, True], end=4
 ### unmerge
 
 
-HERE...
+## Points to note
 
-two lists which contain the switch points 
-and variable states.  The fist list contains the times of all switch points (including
-the input switch points and also the final time of the simulation).  The second list
-contains lists of variable states for each switch time point.
+TODO - switch points at the end of history is a no-no.  Similarly thresholding issue.
 
-For example, for the two variables and two delays example show above we can obtain
-and print the results with code such as:
-
-```
-result_t, result_y = my_bde_solver.solve(start_time, end_time)
-
-print("result_t: {}".format(result_t))
-print("result_y = {}".format(result_y))
-```
-
-This would output:
-
-```
-result_t: [0, 1, 1.5, 2, 3, 3.5, 4.5, 5.0, 6.0]
-result_y = [[True, True], [True, False], [False, False], [False, True], [True, True], [True, False], [False, False], [False, True], [True, True]]
-```
-
-Which corresponds to the following plot:
-
-[[images/two_variables_output.png]]
-
-Another way to print out the result is to use the `print_result` method which will print the
-result over multiple lines in a format that may be easier to read.  The following code
-does this:
-
-```
-    0.00 ->     1.00 : T T 
-    1.00 ->     1.50 : T F 
-    1.50 ->     2.00 : F F 
-    2.00 ->     3.00 : F T 
-    3.00 ->     3.50 : T T 
-    3.50 ->     4.50 : T F 
-    4.50 ->     5.00 : F F 
-    5.00 ->     6.00 : F T 
-    6.00 ->     6.00 : T T 
-```
-
-and produces output like:
-
-```
-my_bde_solver.solve(start_time, end_time)
-my_bde_solver.print_result()
-```
-
-## Plotting results
-
-As show in the above examples the result of a simulation can be plotted using
-[`matplotlib`](https://matplotlib.org/) by calling `BSESolver`'s `show_result`
-method.
-
-### Plotting the inputs
-
-To show a plot of only the inputs to a simulation so they can be visually
-verified before running the simulation call the `show_inputs` method of
-the `BDESolver` class:
-
-```
-from pybde import BDESolver
-
-def my_forced_input_model(z, forced_inputs):
-    tau = 0
-    x1 = 0
-    return [ forced_inputs[tau][x1] ]
-
-def main():
-    input_times = [0]
-    input_states = [[True]]
-    delay_parameters = [ 0.3 ]
-    start_time = 0.5
-    end_time = 3
-
-    forcing_times = [0, 0.5, 1, 1.5, 2, 2.5, 3]
-    forcing_states = [[False], [True], [False], [True], [False], [True], [False]]
-
-    my_bde_solver = BDESolver(my_forced_input_model, delay_parameters,
-                              input_times, input_states,
-                              forcing_times, forcing_states)
-
-    my_bde_solver.show_inputs()
-
-if __name__ == "__main__":
-    main()
-```
-
-### Saving plots to file
-
-To construct not show the `matplotlib` object you can use the `plot_result` method. This would
-allow you to save the plot to file, for example:
-
-```
-import matplotlib.pyplot as plt
-
-...
-
-my_bde_solver.solve(start_time, end_time)
-my_bde_solver.plot_result()
-plt.savefig('my_fig.png')
-```
-
-
-## Convenience functions
-
-`BDESolver` provides a number of convenience functions the may be useful
-to users.  These are discussed here.
-
-### `to_plots`
-
-The static `to_plots` method converts switch point data into data suitable
-for plotting on graphs. It is used inside the `show_result` and `plot_result`
-methods but can also be useful to users who wish to plot results using a
-different plotting package or wish to have more control over the configuration
-of their plots.  The method takes a list of switch time points and a 
-list of lists of variable states at these time points and returns an list
-of time values to plot and list of lists with the variable states at these
-time points. Essentially, the function just replicates each value in the
-lists so as to produce the sharp edge plots required.
-
-For example, using the two variables and two delays example:
-
-```
-    my_bde_solver = BDESolver(my_two_variable_model, delay_parameters,
-                              input_times, input_states)
-
-    result_t, result_y = my_bde_solver.solve(start_time, end_time)
-
-    print("result_t: {}".format(result_t))
-    print("result_y = {}".format(result_y))
-
-    t_plot_data, y_plot_data = BDESolver.to_plot(result_t, result_y)
-
-    print("t_plot_data = {}".format(t_plot_data))
-    print("y_plot_data = {}".format(y_plot_data))
-```
-
-produces
-
-```
-result_t: [0, 1, 1.5, 2, 3, 3.5, 4.5, 5.0, 6.0]
-result_y = [[True, True], [True, False], [False, False], [False, True], [True, True], [True, False], [False, False], [False, True], [True, True]]
-
-t_plot_data = [0, 1, 1, 1.5, 1.5, 2, 2, 3, 3, 3.5, 3.5, 4.5, 4.5, 5.0, 5.0, 6.0, 6.0]
-y_plot_data = [[True, True], [True, True], [True, False], [True, False], [False, False], [False, False], [False, True], [False, True], [True, True], [True, True], [True, False], [True, False], [False, False], [False, False], [False, True], [False, True], [True, True]]
-```
-
-### `to_logical`
-
-The static `to_logical` method can be used to convert a list of 1s and 0s into the
-list of `True` and `False`.  When specifying longer input sequences it is often
-more readable to use 1s and 0s. For example:
-
-```
-input_states = [ [True, True], [True, False], [False, False] ]
-```
-
-Can be replaced with
-
-```
-input_states = BDESolver.to_logical([[1, 1], [1, 0], [0, 0]]
-```
 
 ## Logging
 
