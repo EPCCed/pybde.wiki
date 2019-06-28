@@ -367,6 +367,25 @@ The `BooleanTimeSeries` class includes various convenience functions that help
 processing and manipulating Boolean time series data.  These are documented
 here.
 
+### BooleanTimeSeries(list_of_switch_point_times, list_of_variable_state, end_time, label=None, style=None)
+
+The `BooleanTimeSeries` constructor takes a list of switch point times,
+a list of the new variable state at each of these times and the end_time of the
+time series. These values are represent the state of the Boolean time series.
+
+The `list_of_switch_point_times` parameter may be a list of numeric values or
+a numpy array of numeric values.
+
+The `list_of_variable_state` may be a list of `bool` values or a numpy array
+of `bool` values.
+
+The optional `label` parameter specifies a label to use when plotting the data.
+The value also be accessed and set using the class's `label` attribute.
+
+The optional `style` parameter specifies a style to use when plotting the data.
+The value also be accessed and set using the class's `style` attribute.
+
+
 ### plot(offset=0, scale=1)
 
 Plots the Boolean time series to a `matplotlib` plot. If present the plot
