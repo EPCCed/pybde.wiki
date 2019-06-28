@@ -413,10 +413,75 @@ plt.savefig("result_plot.png")
 Static method that is similar to `plot_many` but calls the `matplotlib` `show`
 function to display the plot.
 
-### to_plot_data(
+### to_plot_data(offset=0, scale=1)
+
+The `to_plot_data` method can use used to obtain the Boolean time series in a format suitable
+for plotting as using various plotting libraries.  The method returns two
+lists: one for x (time) values and the other of y values.
+
+This method is useful if you wish to take full control over how the results
+are plotted. 
+
+The `offset` parameter can be used to specify an offset from 0 and 1 at which
+to plot the line.  This can be very useful if plotting multiple Boolean time
+series on the same plot.
+
+The `scale` parameter can be used to specify that the value to plot for `True`
+is a value other than 1.  This can be useful when plotting Boolean time series
+alongside experimental data.
+
+Example of usage:
+
+```
+from pybde import BooleanTimeSeries
+
+bts = BooleanTimeSeries([0, 2, 6, 10], [True], 12)
+
+x, y = bts.to_plot_data()
+
+print('x = {}'.format(x))
+print('y = {}'.format(y))
+```
+
+Outputs:
+
+```
+x = [0, 2, 2, 6, 6, 10, 10, 12]
+y = [1, 1, 0, 0, 1, 1, 0, 0]
+```
 
 
-### absolute_threshold
+### absolute_threshold(t, y, threshold) 
+
+The static `absolute_threshold` method produces Boolean time series data from
+numerical time series data. An absolute threshold value is specified above
+which the Boolean time series will be `True` and below which the Boolean time
+series will be `False`.
+
+Linear interpolation is used to determine when the time at which the state
+changes.
+
+For example:
+
+```
+from pybde import BooleanTimeSeries
+
+t = [0,  1, 2, 3,  4]
+y = [0, 10, 8, 3, 12]
+
+bts = BooleanTimeSeries.absolute_threshold(t, y, 5)
+
+print(bts)
+```
+
+produces:
+
+```
+t=[0, 0.5, 2.6, 3.2222222222222223], y=[False, True, False, True], end=4
+```
+
+
+
 
 ### relative_threshold
 
