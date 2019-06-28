@@ -480,10 +480,36 @@ produces:
 t=[0, 0.5, 2.6, 3.2222222222222223], y=[False, True, False, True], end=4
 ```
 
+### relative_threshold(t, y, threshold)
 
+The static `relative_threshold` method produces Boolean time series data from
+numerical time series data. An threshold value is calculated specified above
+which the Boolean time series will be `True` and below which the Boolean time
+series will be `False`.  The absolute threshold value used is calculated
+as `(max(y)-min(y))*threshold + min(y)`.  The specified threshold parameter
+should be a number between 0 and 1.
 
+Linear interpolation is used to determine when the time at which the state
+changes.
 
-### relative_threshold
+For example:
+
+```
+from pybde import BooleanTimeSeries
+
+t = [0,  1, 2, 3,  4]
+y = [4, 10, 8, 2, 12]
+
+bts = BooleanTimeSeries.relative_threshold(t, y, 0.5)
+
+print(bts)
+```
+
+produces:
+
+```
+t=[0, 0.5, 2.1666666666666665, 3.5], y=[False, True, False, True], end=4
+```
 
 ### cut
 
