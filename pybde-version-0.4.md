@@ -921,6 +921,76 @@ Hamming of m as %age of simulated time: 9.72%
 Hamming of ft as %age of simulated time : 15.40%
 ```
 
+## Using pybde with pynmmso
+
+In the above real world example the delay values were explicitly given. In practice they often be obtained
+as the results of a parameter optimisation exercise.  Here we show how to use [`pynmmso`](https://github.com/EPCCed/pynmmso/wiki/) can be used to determine the values of the delays that result in the best fit to the experiment data.  
+
+This code follows on from the above real world example.  The details of pynmmso are explained in the 
+[`pynmmso` documentation](https://github.com/EPCCed/pynmmso/wiki). It is important to know that 
+`pynmmso` seeks to maximise a fitness function and returns multiple maxima at peaks of the fitness
+landscape rather then simply the global maximum.
+
+Define our problem class that provides the fitness function and the parameter bounds:
+
+```
+class MyProblem:
+    def __init__(self, equations, history, inputs, experiment_data):
+        self.equations = equations
+        self.history = history
+        self.inputs = inputs
+        self.experiment_data = experiment_data
+        
+    def fitness(self, delays):
+        # Simulate with the given delay parameters
+        solver = BDESolver(self.equations, delays, self.history, self.inputs)
+        [m_output, ft_output] = solver.solve(118)
+        
+        # Compare the result with the Boolean version of the experiment data
+        cost = m_output.hamming_distance(self.experiment_data[0]) + ft_output.hamming_distance(self.experiment_data[1])
+        
+        # Because pynmmso looks for maxima we negate the cost so it looks for the smallest
+        # cost
+        return -cost
+        
+    def get_bounds(self):
+        # For each of the three delay values explore the range 1..20
+        return [1, 1, 1],[20,20,20]
+```
+
+Now use `pynmmso` to find the maxima:
+
+```
+number_of_fitness_evaluations = 50000
+
+nmmso = Nmmso(MyProblem(neurospora_eqns, [hist_m, hist_ft], [light_bts], [m_bts, ft_bts]))
+my_result = nmmso.run(number_of_fitness_evaluations)
+for mode_result in my_result:
+    print("Mode at {} has value {}".format(mode_result.location, mode_result.value))
+```
+
+This will produce output similar to the following although the actual values returned
+may be slightly different:
+
+```
+Mode at [ 9.99999999 19.99999998 15.17078072] has value -48.860801508507805
+Mode at [19.99999996  7.27463383 15.46914558] has value -73.18395433102842
+Mode at [ 5.64100973  7.90184814 13.70187647] has value -19.722341133743335
+Mode at [19.95614228  3.5720228   1.03870254] has value -90.91490635269514
+Mode at [20.         11.40358844 16.59000251] has value -74.00207006980949
+Mode at [19.99915781 15.64418847 15.86933091] has value -75.92303065045431
+Mode at [19.99998653 19.44037368  1.07194677] has value -95.11612551719436
+Mode at [19.99999884  9.72558647  1.00212142] has value -86.6759957429595
+Mode at [20.         11.40358844 18.00923951] has value -74.00207006980948
+Mode at [19.87677477  3.40047693 18.00923951] has value -76.36160166053793
+Mode at [19.87677477  3.40047693 16.94265386] has value -75.85875891998987
+Mode at [ 4.45554284 19.27618803 16.02055511] has value -50.81186043628735
+Mode at [1.00000066 4.99999932 1.        ] has value -83.91461625103807
+Mode at [ 5.3953705   4.27897001 15.24473766] has value -18.939534918789544
+```
+
+The two solutions with a value of -18.9 and -19.7 look primising and have a lower combined Hamming distance score than the parameters originally used in the example above.
+
 ## Acknowledgements
 
 This work was supported by the Engineering and Physical Sciences Research Council (grant number [EP/N018125/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/N018125/1))
